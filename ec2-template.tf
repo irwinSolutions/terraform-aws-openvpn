@@ -10,7 +10,8 @@ data "template_file" "userdata" {
 
 resource "aws_launch_template" "ecs" {
   name_prefix   = "ecs-${var.name}-"
-  image_id      = data.aws_ami.amzn.image_id
+  # Phase 6: AL2023 ECS-optimized via SSM recommended (see _data.tf)
+  image_id      = data.aws_ssm_parameter.ecs_ami_al2023.value
   instance_type = var.instance_type_1
 
   iam_instance_profile {
