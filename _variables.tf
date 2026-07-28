@@ -98,6 +98,12 @@ variable "architecture" {
   description = "Architecture to select the AMI, x86_64 or arm64"
 }
 
+variable "ecs_ami_id" {
+  type        = string
+  description = "Pinned ECS-optimized AMI for the OpenVPN host. Default is AL2023 ECS x86_64 in ap-southeast-2 (ami-0515ca82e3ee525b2 / al2023-ami-ecs-hvm-2023.0.20260721-kernel-6.1-x86_64). Do not use live SSM recommended — bump via PR."
+  default     = "ami-0515ca82e3ee525b2"
+}
+
 variable "hostname_create" {
   default     = "true"
   description = "Optional parameter to create or not a Route53 record"

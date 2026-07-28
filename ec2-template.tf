@@ -9,8 +9,9 @@ data "template_file" "userdata" {
 }
 
 resource "aws_launch_template" "ecs" {
-  name_prefix   = "ecs-${var.name}-"
-  image_id      = data.aws_ami.amzn.image_id
+  name_prefix = "ecs-${var.name}-"
+  # Phase 6: pinned AL2023 ECS AMI (see var.ecs_ami_id) — not SSM recommended at runtime
+  image_id      = var.ecs_ami_id
   instance_type = var.instance_type_1
 
   iam_instance_profile {
