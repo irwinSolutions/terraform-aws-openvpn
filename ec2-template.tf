@@ -33,5 +33,8 @@ resource "aws_launch_template" "ecs" {
 
   lifecycle {
     create_before_destroy = true
+    # Defer AL2 most_recent AMI churn until Phase 6 (AL2023). Remove this ignore
+    # when flipping to AL2023 so the intentional AMI change is applied once.
+    ignore_changes = [image_id]
   }
 }
